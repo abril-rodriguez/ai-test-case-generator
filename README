@@ -1,0 +1,24 @@
+# AI test case generator
+
+Generates structured test cases from a user story using the Gemini API.
+
+## How it works
+
+1. Sends a user story to Gemini with a QA-oriented system prompt.
+2. Forces a structured JSON response using a Pydantic schema.
+3. Validates coverage rules (positive, negative and edge cases, open questions).
+4. Retries once with feedback if rules fail; flags the plan for human review otherwise.
+
+## Setup
+
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+export GEMINI_API_KEY="your_key"
+python generate_test_cases.py
+
+## Learnings
+
+- The schema guarantees structure, not content: each run returns different cases.
+- The model invents UI details and error messages when it lacks context.
+- A retry with feedback does not guarantee a fix, so failures go to human review.
